@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.demospringai.mapper.AiDocumentMapper">
+
+    <resultMap id="AiDocumentResult" type="com.ruoyi.demospringai.entity.AiDocument">
+        <id property="id" column="id"/>
+        <result property="content" column="content"/>
+        <result property="summary" column="summary"/>
+        <result property="adminId" column="admin_id"/>
+        <result property="adminName" column="admin_name"/>
+        <result property="chunkCount" column="chunk_count"/>
+        <result property="vectorIds" column="vector_ids"/>
+        <result property="createTime" column="create_time"/>
+    </resultMap>
+
+    <insert id="insertDocument" parameterType="com.ruoyi.demospringai.entity.AiDocument" useGeneratedKeys="true" keyProperty="id">
+        insert into ai_document (content, summary, admin_id, admin_name, chunk_count, vector_ids, create_time)
+        values (#{content}, #{summary}, #{adminId}, #{adminName}, #{chunkCount}, #{vectorIds}, #{createTime})
+    </insert>
+
+    <select id="selectAllDocuments" resultMap="AiDocumentResult">
+        select id, content, summary, admin_id, admin_name, chunk_count, vector_ids, create_time
+        from ai_document
+        order by create_time desc
+    </select>
+
+    <select id="selectDocumentById" parameterType="Long" resultMap="AiDocumentResult">
+        select id, content, summary, admin_id, admin_name, chunk_count, vector_ids, create_time
+        from ai_document
+        where id = #{id}
+    </select>
+
+    <delete id="deleteDocument" parameterType="Long">
+        delete from ai_document where id = #{id}
+    </delete>
+
+</mapper>

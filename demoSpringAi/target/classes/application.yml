@@ -1,0 +1,32 @@
+spring:
+  ai:
+    chat:
+      memory:
+        repository:
+          jdbc:
+            # ????????sql
+            initialize-schema: never
+    ollama:
+      embedding:
+        model: nomic-embed-text
+      chat:
+        model: qwen3:4b
+    vectorstore:
+      chroma:
+        client:
+          host: http://127.0.0.1
+          port: 8000
+        initialize-schema: true
+        collection-name: demo-collection
+        database-name: default_database
+        tenant-name: default_tenant
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/ai2_chat_database?userSSL=false;serverTimezone=Asia/Shanghai
+    username: root
+    password: 123456
+server:
+  port: 8081
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.ruoyi.demospringai.entity

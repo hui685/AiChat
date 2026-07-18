@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.demospringai.mapper.SysUserMapper">
+
+    <resultMap id="SysUserResult" type="com.ruoyi.demospringai.entity.SysUser">
+        <id property="id" column="id"/>
+        <result property="username" column="username"/>
+        <result property="password" column="password"/>
+        <result property="status" column="status"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+
+    <select id="selectUserByUsername" parameterType="String" resultMap="SysUserResult">
+        select id, username, password, status, create_time, update_time
+        from sys_user
+        where username = #{username}
+    </select>
+
+    <select id="selectUserById" parameterType="Long" resultMap="SysUserResult">
+        select id, username, password, status, create_time, update_time
+        from sys_user
+        where id = #{id}
+    </select>
+
+    <insert id="insertUser" parameterType="com.ruoyi.demospringai.entity.SysUser" useGeneratedKeys="true" keyProperty="id">
+        insert into sys_user (username, password, status, create_time, update_time)
+        values (#{username}, #{password}, #{status}, #{createTime}, #{updateTime})
+    </insert>
+
+</mapper>
